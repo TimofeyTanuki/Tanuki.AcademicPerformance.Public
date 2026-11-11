@@ -1,0 +1,44 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Settings": {
+    "EnforceHttps": false,
+    "Database": {
+      "Server": "",
+      "Port": 3306,
+      "Database": "",
+      "UserId": "",
+      "Password": "",
+      "TablePrefix": "ap_",
+      "ConnectionString": "Server=###; Port=3306; Database=###; User Id=###; Password=###; AllowZeroDateTime=true; ConvertZeroDateTime=true"
+    },
+    "JwtAuthentication": {
+      "Key": "###",
+      "Issuer": "https://###",
+      "Audience": "https://###",
+      "Lifetime": 900
+    },
+    "RabbitMq": {
+      "Enabled": true,
+      "Hostname": "###",
+      "Port": 5672,
+      "Username": "###",
+      "Password": "###",
+      "VirtualHost": "/"
+    },
+    "Smtp": {
+      "Host": "###",
+      "Port": 587,
+      "Username": "###",
+      "Password": "###",
+      "FromAddress": "###",
+      "FromName": "Academic Performance",
+      "UseSsl": true
+    }
+  }
+}
