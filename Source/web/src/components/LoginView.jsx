@@ -2,8 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { GraduationCap, AlertCircle } from 'lucide-react';
 
-const GOOGLE_CLIENT_ID =
-  process.env.REACT_APP_GOOGLE_CLIENT_ID || '582471384240-r94jgb75lfc6molcluci60i40idkjruc.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
 export const LoginView = () => {
   const { loginWithGoogle, error, setError } = useAuth();
