@@ -1,11 +1,26 @@
 const API_URL = import.meta.env.VITE_API_URL !== undefined ? import.meta.env.VITE_API_URL : '/api';
 
+const TOKEN_REGEX = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+$/;
+
+function sanitizeToken(token, pattern = TOKEN_REGEX) {
+  if (typeof token !== 'string') return null;
+  const trimmed = token.trim();
+  return pattern.test(trimmed) ? trimmed : null;
+}
+
 export const api = {
   getToken: () => localStorage.getItem('access_token'),
   getRefreshToken: () => localStorage.getItem('refresh_token'),
   setTokens: (access, refresh) => {
-    if (access) localStorage.setItem('access_token', access);
-    if (refresh) localStorage.setItem('refresh_token', refresh);
+    const validAccess = sanitizeToken(access);
+    if (validAccess) {
+      localStorage.setItem('access_token', validAccess);
+    }
+
+    const validRefresh = sanitizeToken(refresh, /^[A-Za-z0-9-_+/=.]+$/);
+    if (validRefresh) {
+      localStorage.setItem('refresh_token', validRefresh);
+    }
   },
   clearTokens: () => {
     localStorage.removeItem('access_token');
