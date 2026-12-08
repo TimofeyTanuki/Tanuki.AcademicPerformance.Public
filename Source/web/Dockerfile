@@ -16,10 +16,11 @@ RUN npm run build
 
 FROM nginx:alpine AS final
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
+COPY --chown=root:root --chmod=0644 nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build --chown=root:root /app/dist /usr/share/nginx/html
 
-RUN chown -R nginx:nginx /var/cache/nginx /var/log/nginx /etc/nginx/conf.d \
+RUN chmod -R a+rX /usr/share/nginx/html \
+    && chown -R nginx:nginx /var/cache/nginx /var/log/nginx /etc/nginx/conf.d \
     && touch /var/run/nginx.pid \
     && chown nginx:nginx /var/run/nginx.pid
 
