@@ -1,7 +1,6 @@
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Text.RegularExpressions;
 using Tanuki.AcademicPerformance.WebAPI.API;
 using Tanuki.AcademicPerformance.WebAPI.Models.Providers.AppSettings;
 using Tanuki.AcademicPerformance.WebAPI.Providers;
@@ -59,7 +58,7 @@ public sealed class LlmChatService(
         }
 
         List<ChatCompletionToolDto>? toolDtos = tools is { Count: > 0 }
-            ? tools.Select(t => new ChatCompletionToolDto
+            ? [.. tools.Select(t => new ChatCompletionToolDto
             {
                 Type = "function",
                 Function = new ChatCompletionToolFunctionDto
@@ -68,7 +67,7 @@ public sealed class LlmChatService(
                     Description = t.Description,
                     Parameters = t.Parameters
                 }
-            }).ToList()
+            })]
             : null;
 
         Dictionary<string, LlmTool>? toolMap = tools is { Count: > 0 }
@@ -152,7 +151,7 @@ public sealed class LlmChatService(
                 throw new LlmUnavailableException("Языковая модель вернула пустой ответ.");
             }
 
-            return StripMarkdown(content);
+            return Helpers.MarkdownStripper.StripMarkdown(content);
         }
 
         throw new LlmUnavailableException("Превышено допустимое число вызовов инструментов языковой модели.");
@@ -292,23 +291,6 @@ public sealed class LlmChatService(
         return trimmed.EndsWith("/chat/completions", StringComparison.OrdinalIgnoreCase)
             ? trimmed
             : $"{trimmed}/chat/completions";
-    }
-
-    private static string StripMarkdown(string input)
-    {
-        string result = input.Replace("\r\n", "\n");
-        result = Regex.Replace(result, @"```[^\n]*\n?", string.Empty);
-        result = Regex.Replace(result, @"`([^`\n]+)`", "$1");
-        result = Regex.Replace(result, @"\[([^\]\n]+)\]\(([^)\n]+)\)", "$1 ($2)");
-        result = Regex.Replace(result, @"\*\*([^\*\n]+)\*\*", "$1");
-        result = Regex.Replace(result, @"__([^_\n]+)__", "$1");
-        result = Regex.Replace(result, @"(?<!\S)\*([^\*\n]+)\*(?!\S)", "$1");
-        result = Regex.Replace(result, @"(?m)^#{1,6}\s+", string.Empty);
-        result = Regex.Replace(result, @"(?m)^>\s?", string.Empty);
-        result = Regex.Replace(result, @"(?m)^\s*\|?[\s:\-]+\|[\s\|:\-]*$\n?", string.Empty);
-        result = Regex.Replace(result, @"(?m)^\s*\|\s*(.*?)\s*\|\s*$", "$1");
-        result = Regex.Replace(result, @"\s*\|\s*", ", ");
-        return result.Trim();
     }
 
     private sealed class ChatCompletionRequestDto
