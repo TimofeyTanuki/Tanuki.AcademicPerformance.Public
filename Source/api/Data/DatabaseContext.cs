@@ -17,6 +17,7 @@ public class DatabaseContext(
     public DbSet<Grade> Grades { get; set; }
     public DbSet<RetakeSchedule> RetakeSchedules { get; set; }
     public DbSet<Retake> Retakes { get; set; }
+    public DbSet<SupportChatMessage> SupportChatMessages { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -100,5 +101,17 @@ public class DatabaseContext(
             .WithMany(x => x.Retakes)
             .HasForeignKey(x => x.ScheduleId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<SupportChatMessage>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.SupportChatMessages)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<SupportChatMessage>()
+            .HasOne(x => x.Sender)
+            .WithMany()
+            .HasForeignKey(x => x.SenderId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

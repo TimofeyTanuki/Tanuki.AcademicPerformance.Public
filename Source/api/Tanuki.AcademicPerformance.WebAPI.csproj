@@ -9,6 +9,11 @@
 
   <ItemGroup>
     <Content Include="appsettings.json.template" />
+    <Content Include="system_prompt.txt.template" />
+    <Content Include="system_prompt.txt" Condition="Exists('system_prompt.txt')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>

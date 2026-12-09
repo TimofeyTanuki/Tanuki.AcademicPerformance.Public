@@ -37,4 +37,5 @@ public sealed class User
     public ICollection<AssignedSubject> AssignedSubjects { get; set; } = [];
     public ICollection<Grade> Grades { get; set; } = [];
     public ICollection<Retake> Retakes { get; set; } = [];
+    public ICollection<SupportChatMessage> SupportChatMessages { get; set; } = [];
 }

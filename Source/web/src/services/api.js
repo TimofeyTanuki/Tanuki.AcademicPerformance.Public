@@ -282,6 +282,10 @@ export const api = {
   },
 
   
+  async getChatHistory() {
+    return this.request('/support/chat');
+  },
+
   async sendChatMessage(text) {
     return this.request('/support/chat', {
       method: 'POST',

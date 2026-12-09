@@ -39,6 +39,16 @@
       "FromAddress": "###",
       "FromName": "Academic Performance",
       "UseSsl": true
+    },
+    "Llm": {
+      "Enabled": false,
+      "BaseUrl": "https://###/api/v1/chat/completions",
+      "ApiKey": "###",
+      "Model": "###",
+      "SystemPromptPath": "system_prompt.txt",
+      "TimeoutSeconds": 120,
+      "MaxTokens": 768,
+      "Temperature": 0.7
     }
   }
 }

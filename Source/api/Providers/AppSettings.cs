@@ -9,6 +9,7 @@ public sealed class AppSettings
     private GoogleAuthentication googleAuthentication = null!;
     private RabbitMq rabbitMq = new();
     private Smtp smtp = new();
+    private Llm llm = new();
 
     public Database Database
     {
@@ -38,5 +39,11 @@ public sealed class AppSettings
     {
         get => smtp;
         set => smtp = value;
+    }
+
+    public Llm Llm
+    {
+        get => llm;
+        set => llm = value;
     }
 }

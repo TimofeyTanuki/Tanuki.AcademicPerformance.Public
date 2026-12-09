@@ -162,6 +162,10 @@ public sealed class Program
 
         builder.Services.AddSingleton<IEmailPublisher, RabbitMqEmailPublisher>();
         builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
+        builder.Services.AddHttpClient<ILlmChatService, LlmChatService>(client =>
+        {
+            client.Timeout = Timeout.InfiniteTimeSpan;
+        });
 
         if (appSettingsProvider.RabbitMq.Enabled)
         {
@@ -172,7 +176,11 @@ public sealed class Program
 
         builder.Services.AddDbContext<DatabaseContext>(
             dbContextOptions =>
-                dbContextOptions.UseMySql(databaseConnectionString, ServerVersion.AutoDetect(databaseConnectionString))
+                dbContextOptions.UseMySql(
+                    databaseConnectionString,
+                    ServerVersion.AutoDetect(databaseConnectionString),
+                    mySqlOptions => mySqlOptions.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
+                )
         );
 
         JwtAuthentication jwtAuthenticationSettings = appSettingsProvider.JwtAuthentication;

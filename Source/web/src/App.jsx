@@ -30,7 +30,7 @@ const MainApp = () => {
     <div className="min-h-screen bg-slate-50 flex flex-col text-slate-800">
       <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <main className="flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 py-6">
         {activeTab === 'debts' && (
           <DebtsTab onNavigateToRetakes={() => setActiveTab('retakes')} />
         )}

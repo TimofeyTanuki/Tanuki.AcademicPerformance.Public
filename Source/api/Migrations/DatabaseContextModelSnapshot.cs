@@ -228,6 +228,42 @@ namespace Tanuki.AcademicPerformance.WebAPI.Migrations
                     b.ToTable("ap_subjects");
                 });
 
+            modelBuilder.Entity("Tanuki.AcademicPerformance.WebAPI.Entities.SupportChatMessage", b =>
+                {
+                    b.Property<ulong>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint unsigned")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<ulong>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<uint?>("SenderId")
+                        .HasColumnType("int unsigned")
+                        .HasColumnName("sender_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4096)
+                        .HasColumnType("varchar(4096)")
+                        .HasColumnName("text");
+
+                    b.Property<uint>("UserId")
+                        .HasColumnType("int unsigned")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("UserId", "Id");
+
+                    b.ToTable("ap_support_chat_messages");
+                });
+
             modelBuilder.Entity("Tanuki.AcademicPerformance.WebAPI.Entities.User", b =>
                 {
                     b.Property<uint>("Id")
@@ -359,6 +395,24 @@ namespace Tanuki.AcademicPerformance.WebAPI.Migrations
                     b.Navigation("Subject");
                 });
 
+            modelBuilder.Entity("Tanuki.AcademicPerformance.WebAPI.Entities.SupportChatMessage", b =>
+                {
+                    b.HasOne("Tanuki.AcademicPerformance.WebAPI.Entities.User", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Tanuki.AcademicPerformance.WebAPI.Entities.User", "User")
+                        .WithMany("SupportChatMessages")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Sender");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Tanuki.AcademicPerformance.WebAPI.Entities.Lesson", b =>
                 {
                     b.Navigation("Grades");
@@ -387,6 +441,8 @@ namespace Tanuki.AcademicPerformance.WebAPI.Migrations
                     b.Navigation("Grades");
 
                     b.Navigation("Retakes");
+
+                    b.Navigation("SupportChatMessages");
                 });
 #pragma warning restore 612, 618
         }

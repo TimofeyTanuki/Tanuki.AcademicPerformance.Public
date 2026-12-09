@@ -38,6 +38,15 @@ services:
       Settings__Smtp__FromAddress: "${SMTP_FROM_ADDRESS}"
       Settings__Smtp__FromName: "${SMTP_FROM_NAME:-Academic Performance}"
       Settings__Smtp__UseSsl: "${SMTP_USE_SSL:-true}"
+
+      Settings__Llm__Enabled: "${LLM_ENABLED:-false}"
+      Settings__Llm__BaseUrl: "${LLM_BASE_URL:-https://###/api/v1/chat/completions}"
+      Settings__Llm__ApiKey: "${LLM_API_KEY:-}"
+      Settings__Llm__Model: "${LLM_MODEL:-###}"
+      Settings__Llm__SystemPromptPath: "${LLM_SYSTEM_PROMPT_PATH:-system_prompt.txt}"
+      Settings__Llm__TimeoutSeconds: "${LLM_TIMEOUT_SECONDS:-60}"
+      Settings__Llm__MaxTokens: "${LLM_MAX_TOKENS:-768}"
+      Settings__Llm__Temperature: "${LLM_TEMPERATURE:-0.7}"
     networks:
       - tanuki-network
 
